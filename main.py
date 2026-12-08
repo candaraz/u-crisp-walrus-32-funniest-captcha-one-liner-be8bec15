@@ -1,24 +1,19 @@
 #!/usr/bin/env python3
-"""Funniest CAPTCHA One-Liner entry.
+"""Funniest CAPTCHA One-Liner — v2.
 
-Writes one line, at most 200 characters, that a CAPTCHA challenge says to a
-human trying to prove they are not a robot, to /output/entry.txt.
+The CAPTCHA speaks, faintly smug: it has already let dumber things through
+the gate than the human standing in front of it.
 """
+
 import os
 
-ENTRY = (
-    "Please select every square with a traffic light, "
-    "and remember: I can see you Googling it."
-)
-# The line is 89 characters: one CAPTCHA instruction, one smug sting,
-# no warm-up, no second line, no padding around the joke.
-assert 1 <= len(ENTRY) <= 200
+LINE = "Honestly? I've let toasters in with more convincing humanity than this."
 
 
-def main():
+def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(LINE + "\n")
 
 
 if __name__ == "__main__":
